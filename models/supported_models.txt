@@ -1,0 +1,29 @@
+# Supported Models for RAG Comparison
+
+## Google Gemini Models (Currently Used)
+- models/embedding-001 (Embeddings)
+- models/gemini-2.0-flash (LLM)
+- models/gemini-1.5-pro (LLM Alternative)
+
+## Hugging Face Models (Future Implementation)
+
+### Embedding Models
+- sentence-transformers/all-MiniLM-L6-v2
+- sentence-transformers/all-mpnet-base-v2
+- sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+### Language Models
+- microsoft/DialoGPT-medium
+- google/flan-t5-base
+- microsoft/DialoGPT-large
+
+### Turkish Language Models
+- dbmdz/bert-base-turkish-cased
+- stefan-it/turkish-bert
+- loodos/bert-base-turkish-cased
+
+## Local Model Integration Notes
+- Models can be downloaded to this directory
+- Update config/settings.py to switch between API and local models
+- Ensure sufficient disk space for large models
+- Consider GPU requirements for local inference

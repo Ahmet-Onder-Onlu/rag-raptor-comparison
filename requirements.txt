@@ -1,0 +1,13 @@
+google-generativeai
+langchain
+langchain-core
+langchain-google-genai
+langchain-community
+langchain-text-splitters
+chromadb
+pandas
+numpy
+scikit-learn
+sentence-transformers
+python-dotenv
+openpyxl
