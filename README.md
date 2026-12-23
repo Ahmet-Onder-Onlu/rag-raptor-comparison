@@ -1,108 +1,62 @@
-# RAG Comparison Project
+# RAG vs. RAPTOR Comparison
 
-A modular comparison between Traditional RAG and RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval) systems for herbal supplement information retrieval.
+A small, modular comparison of traditional retrieval-augmented generation (RAG) and RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval) on a Turkish herbal supplement dataset.
 
-## Project Structure
+| System | Retrieval |
+|---|---|
+| Traditional RAG | Vector search over individual records in ChromaDB |
+| RAPTOR | Records are clustered and summarised into a tree, and all levels are searched |
 
-```
-rag-comparison-project/
-├── .env
-├── .gitignore
-├── README.md
-├── requirements.txt
-├── main.py
-├── config/
-│   └── settings.py
-├── dataset/
-│   ├── bitkisel_takviyeler.xlsx
-│   └── vectorstore/
-├── models/
-│   └── supported_models.txt
-├── src/
-│   ├── __init__.py
-│   ├── data_loader.py
-│   ├── traditional_rag.py
-│   ├── raptor_rag.py
-│   ├── evaluator.py
-│   └── utils.py
-└── scripts/
-    └── setup_env.py
-```
+Both systems use the same Gemini embedding model, language model and prompt. The evaluator then compares their answers to the same question.
 
-## Setup Instructions
-
-### 1. Environment Setup
+## Getting started
 
 ```bash
-# Create virtual environment
 python -m venv venv
-
-# Activate virtual environment
-# Windows:
-venv\Scripts\activate
-# macOS/Linux:
-source venv/bin/activate
-
-# Install dependencies
+source venv/bin/activate         # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. Configuration
+Create a `.env` file in the project root:
 
-```bash
-# Copy environment template
-cp .env.example .env
-
-# Edit .env file with your Google API key
-# GOOGLE_API_KEY=your_actual_api_key_here
+```env
+GOOGLE_API_KEY=your_api_key
 ```
 
-### 3. Data Preparation
-
-- Place your `bitkisel_takviyeler.xlsx` file in the `dataset/` directory
-- The vector database will be automatically created in `dataset/vectorstore/`
-
-### 4. Running the Comparison
+Run the comparison:
 
 ```bash
-# Run the full comparison
 python main.py
-
-# Or run setup first (optional)
-python scripts/setup_env.py
 ```
 
-## Features
+The test question is defined in `main.py`.
 
-- **Traditional RAG**: Standard retrieval-augmented generation using ChromaDB
-- **RAPTOR**: Hierarchical document clustering and summarization for better retrieval
-- **Performance Evaluation**: Automated comparison metrics
-- **Modular Architecture**: Easy to extend and modify components
+## Configuration
 
-## Configuration Options
+Optional `.env` settings:
 
-All settings can be modified in `.env`:
-- Model selection (Gemini models)
-- Vector store configuration
-- RAPTOR clustering parameters
-- Retrieval settings
+| Variable | Default |
+|---|---|
+| `EMBEDDING_MODEL` | `models/embedding-001` |
+| `LLM_MODEL` | `models/gemini-2.0-flash` |
+| `LLM_TEMPERATURE` | `0.7` |
+| `RETRIEVAL_TOP_K` | `3` |
+| `MAX_CLUSTERS` | `3` |
+| `MAX_LEVELS` | `3` |
 
-## API Requirements
+## Project structure
 
-- Google Gemini API key (for embeddings and LLM)
-- Internet connection for API calls
+```
+main.py                   runs the comparison
+config/settings.py        settings and prompt
+dataset/                  herbal supplement data (Excel)
+src/traditional_rag.py    ChromaDB pipeline
+src/raptor_rag.py         clustering, summarisation and tree retrieval
+src/evaluator.py          answer comparison
+```
 
-## Output
+The evaluation is rule-based and runs on a single question, so it illustrates the two approaches rather than measuring them rigorously. For a broader comparison, see [RagMethodsBenchmark](https://github.com/Ahmet-Onder-Onlu/RagMethodsBenchmark).
 
-The system provides:
-- Side-by-side comparison results
-- Performance metrics (accuracy, completeness)
-- Detailed evaluation reports
-- Vector database persistence for faster subsequent runs
+## License
 
-## Extending the System
-
-- Add new RAG implementations in `src/`
-- Modify evaluation criteria in `src/evaluator.py`
-- Add new data sources in `src/data_loader.py`
-- Configure different models via environment variables
+[Apache License 2.0](LICENSE)
