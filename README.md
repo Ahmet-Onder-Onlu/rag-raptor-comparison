@@ -55,7 +55,7 @@ src/raptor_rag.py         clustering, summarisation and tree retrieval
 src/evaluator.py          answer comparison
 ```
 
-The evaluation is rule-based and runs on a single question, so it illustrates the two approaches rather than measuring them rigorously. For a broader comparison, see [RagMethodsBenchmark](https://github.com/Ahmet-Onder-Onlu/RagMethodsBenchmark).
+The evaluation is rule-based and runs on a single question, so it illustrates the two approaches rather than measuring them rigorously. For a broader comparison, see [rag-methods-benchmark](https://github.com/Ahmet-Onder-Onlu/rag-methods-benchmark).
 
 ## License
 
